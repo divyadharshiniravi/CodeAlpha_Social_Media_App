@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<h2>Feed</h2>
+{% for post in posts %}
+    <div style="border:1px solid #ccc; padding:10px; margin:10px 0;">
+        <p><strong>{{ post.user.username }}</strong> says:</p>
+        <p>{{ post.content }}</p>
+        <a href="{% url 'post_detail' post.id %}">View</a>
+    </div>
+{% empty %}
+    <p>No posts yet.</p>
+{% endfor %}
+{% endblock %}
